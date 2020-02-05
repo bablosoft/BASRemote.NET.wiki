@@ -1,1 +1,3 @@
-Welcome to the BASRemote.NET wiki!
+## Table of Contents
+
+### [Quick start](./Quick-start)
