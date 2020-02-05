@@ -12,7 +12,8 @@ namespace BASRemoteExample
     {
         private static async Task Main()
         {
-            using (var client = new BasRemoteClient(new Options {ScriptName = "AnyScriptName"}))
+            var options = new Options {ScriptName = "AnyScriptName"};
+            using (var client = new BasRemoteClient(options))
             {
                 await client.StartAsync();
                 // Perform any actions here.
@@ -22,7 +23,10 @@ namespace BASRemoteExample
      }
 }
 ```
-**Options** class contains properties that must be specified for working. The name of the script is required.
-Login and password can not be specified only if the script is free and everyone can access it.
+**Options** class contains properties that must be specified for working. 
+
+The name of the script is required.
+Login and password can not be specified only if the script is free and everyone can access it. 
+If you do not change the working directory (`options.WorkingDirectory`), then _data_ folder with the engine and scripts will be placed next to your executable file.
 
 You can work with сlient only after it will be initialized. I.e you must call `StartAsync()` before run functions, create threads etc.
