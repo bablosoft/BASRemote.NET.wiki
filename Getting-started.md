@@ -25,4 +25,4 @@ namespace BASRemoteExample
 **Options** class contains properties that must be specified for working. The name of the script is required.
 Login and password can not be specified only if the script is free and everyone can access it.
 
-You can work with RemoteClient only after it will be initialized. I.e you must call StartAsync() before run functions, create threads etc.
+You can work with сlient only after it will be initialized. I.e you must call `StartAsync()` before run functions, create threads etc.
