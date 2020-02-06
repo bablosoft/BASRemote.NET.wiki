@@ -33,16 +33,16 @@ You can work with сlient only after it will be initialized. I.e you must call `
 
 # Client launch
 `Start()` method contains two main steps:
-* Starting the engine service (Download, unzip and run executable)
+* Starting the engine service (Download, unzip and run BAS)
 * Starting the socket service (Connect to WebSocket and other)
 
-On first step client permorm many different operations. The longest ones are downloading and unpacking the executable file. In order to know about each stage, you can use events:
+In order to know about each stage, you can use events:
 * `OnEngineDownloadStarted`
 * `OnEngineDownloadEnded`
 * `OnEngineExtractStarted`
 * `OnEngineExtractEnded`
 
-But these operations are performed only if the version of the engine or the script itself has changed. 
+But these operations are performed only if the version of the BAS engine or the script itself has changed. 
 That is, it usually takes less than 3-5 seconds to start the client.
 
 Remember that if you try to execute a function or send a message without starting the client, the `ClientNotStartedException` will be raised.
