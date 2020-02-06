@@ -15,7 +15,7 @@ namespace BASRemoteExample
             var options = new Options {ScriptName = "AnyScriptName"};
             using (var client = new BasRemoteClient(options))
             {
-                await client.StartAsync();
+                await client.Start();
                 // Perform any actions here.
                 Console.ReadKey();
             }
@@ -29,10 +29,10 @@ The name of the script is required.
 Login and password can not be specified only if the script is free and everyone can access it. 
 If you do not change the working directory (`options.WorkingDirectory`), then _data_ folder with the engine and scripts will be placed next to your executable file.
 
-You can work with сlient only after it will be initialized. I.e you must call `StartAsync()` before run functions, create threads etc.
+You can work with сlient only after it will be initialized. I.e you must call `Start()` before run functions, create threads etc.
 
 # Client launch
-`StartAsync()` method contains two main steps:
+`Start()` method contains two main steps:
 * Starting the engine service (Download, unzip and run executable)
 * Starting the socket service (Connect to WebSocket and other)
 
