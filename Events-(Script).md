@@ -1,0 +1,1 @@
+# Subscribe to script events
