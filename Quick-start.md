@@ -1,5 +1,5 @@
 # Setting up the client instance
-**BasRemoteClient** implements the `IDisposable` interface. This means that you can use **using** operator with an instance of this class. On disposing client closes _WebSocket_ connection and terminate _FastExecuteScript_ process. Quick example for setup:
+**BasRemoteClient** implements the `IDisposable` interface. This means that you can use **using** operator with an instance of this class. On disposing client closes _WebSocket_ connection and terminate _BAS_ process. Quick example for setup:
 ```csharp
 
 using System;
