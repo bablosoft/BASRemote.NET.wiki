@@ -45,4 +45,4 @@ On first step client permorm many different operations. The longest ones are dow
 But these operations are performed only if the version of the engine or the script itself has changed. 
 That is, it usually takes less than 3-5 seconds to start the client.
 
-Remember that if you try to execute a function or send a message without starting the client, an `ClientNotStartedException` will be raised.
+Remember that if you try to execute a function or send a message without starting the client, the `ClientNotStartedException` will be raised.
