@@ -46,7 +46,7 @@ namespace BASRemoteExample
                     }
                 };
 
-                await client.StartAsync();
+                await client.Start();
                 Console.ReadKey();
             }
         }
