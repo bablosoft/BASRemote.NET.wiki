@@ -21,6 +21,16 @@ using (var client = new BasRemoteClient(new Options {ScriptName = "TestRemoteCon
     System.Console.ReadKey();
 }
 ```
+## Parallel function call
+```csharp
+var task1 = client.RunFunction("GoogleSearch", new Params {{"Query", "cats"}});
+var task2 = client.RunFunction("GoogleSearch", new Params {{"Query", "dogs"}});
+var result = await Task.WhenAll(task1, task2);
+
+foreach (var taskResult in result)
+foreach (var link in taskResult)
+    Console.WriteLine(link);
+```
 ## Handle errors
 ```csharp
 try
