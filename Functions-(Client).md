@@ -50,14 +50,15 @@ Other way to run functions is synchronous variant. By calling `client.RunFunctio
 In the example below, a function is called that takes a very long time, but we stop it after three seconds of waiting.
 ```csharp
 var function = client.RunFunctionSync("LongRunningFunction", Params.Empty,
-                result =>
-                {
-                    // Any actions with result.
-                }, exception =>
-                {
-                    // Any actions with error.
-                });
+    result =>
+    {
+        // Any actions with result.
+    }, 
+    exception =>
+    {
+        // Any actions with error.
+    });
 
-            Thread.Sleep(3000);
-            function.Stop();
+Thread.Sleep(3000);
+function.Stop();
 ```
