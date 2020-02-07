@@ -13,7 +13,8 @@ Take a look at examples.
 ```csharp
 // Set global variable with name 'TEST_VARIABLE' and value 'Hello'.
 client.SendAsync("set_global_variable", new Params {
-    ["name"] = "TEST_VARIABLE", ["value"] = "Hello"
+    ["name"] = "TEST_VARIABLE", 
+    ["value"] = "Hello"
 }, () => {
     // Retrieve actual variable value.
     client.SendAsync("get_global_variable", new Params {
