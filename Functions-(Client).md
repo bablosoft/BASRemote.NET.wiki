@@ -46,3 +46,18 @@ catch (FunctionException ex)
 Other way to run functions is synchronous variant. By calling `client.RunFunctionSync` you can specify custom handlers for result and error. In addition, you can control the execution of a function and stop it at any time.
 
 `RunFunctionSync` returns interface `IBasFunction` that contains `Stop()` method. By calling this method you can imeddiately stops function execution.
+
+In the example below, a function is called that takes a very long time, but we stop it after three seconds of waiting.
+```csharp
+var function = client.RunFunctionSync("LongRunningFunction", Params.Empty,
+                result =>
+                {
+                    // Any actions with result.
+                }, exception =>
+                {
+                    // Any actions with error.
+                });
+
+            Thread.Sleep(3000);
+            function.Stop();
+```
