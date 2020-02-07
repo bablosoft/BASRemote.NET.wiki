@@ -2,7 +2,7 @@ Running functions through threads is very similar to a regular launch through `B
 
 If you want to create new thread then use `client.CreateThread()` method. This method returns `IBasThread` interface, that contains several useful methods and properties. Take a look at example.
 ```csharp
- var thread = client.CreateThread();
+var thread = client.CreateThread();
 
 // Set up proxy.
 await thread.RunFunction("SetProxy", new Params
