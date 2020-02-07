@@ -10,16 +10,16 @@ Take a look at examples.
 ## Send message and wait for result
 ```csharp
 // Set global variable with name 'TEST_VARIABLE' and value 'Hello'.
-await client.SendAndWaitAsync ("set_global_variable", new Params {
+await client.SendAndWaitAsync("set_global_variable", new Params {
     ["name"] = "TEST_VARIABLE", 
     ["value"] = "Hello"
 });
 
 // Retrieve actual variable value.
-var variable = await client.SendAndWaitAsync ("get_global_variable", new Params {
+var variable = await client.SendAndWaitAsync("get_global_variable", new Params {
     ["name"] = "TEST_VARIABLE"
 });
 
 // Print the value.
-Console.WriteLine (variable);
+Console.WriteLine(variable);
 ```
