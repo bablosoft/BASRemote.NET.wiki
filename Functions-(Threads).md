@@ -23,14 +23,14 @@ Obviously, starting threads manually and calling functions through client is ver
 ```csharp
 // Run function in synchronous mode.
 thread.RunFunctionSync("SomeFunction", Params.Empty,
-result =>
-{
-    // Any actions with result.
-},
-exception =>
-{
-    // Any actions with error.
-});
+    result =>
+    {
+        // Any actions with result.
+    },
+    exception =>
+    {
+        // Any actions with error.
+    });
 
 // Wait until function complete.
 while (thread.IsRunning) Thread.Sleep(TimeSpan.FromSeconds(10));
