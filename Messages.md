@@ -42,3 +42,13 @@ var variable = await client.SendAndWaitAsync("get_global_variable", new Params {
 // Print the value.
 Console.WriteLine(variable);
 ```
+
+## Just send message
+
+Among other options, you can just send a custom message. For example, if you want to show the database manager window, you can run the following code:
+
+```csharp
+client.Send("show_database_manager");
+```
+
+After sending this message, you will see a manager window.
