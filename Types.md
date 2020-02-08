@@ -11,3 +11,31 @@ Thus, you can, for example, use type comparisons with the `as` and` is` keywords
 
 ## Generic types
 
+Some methods in library like `RunFunction` in `IBasThread` and `BasRemoteClient` contains overloads with support for generic types. When specifying a type, the following conversions will be performed:
+* `JObject` will be converted to specified type using `JObject.ToObject<SelectedType>`
+* `JArray` will be converted to specified type using `JArray.ToObject<SelectedType>`
+
+Other types will be converter using `System.Converter.ChangeType`.
+But be careful, this does not save you from exceptions, so use these methods wisely.
+
+## Example
+
+In this example you can see two calls for one function - with and without generic type.
+```csharp
+// Run function with specified type.
+var genericResult = await client.RunFunction<int>("Add", new Params
+{
+    {"X", 5},
+    {"Y", 5}
+});
+
+// Run function by default.
+var defaultResult = await client.RunFunction("Add", new Params
+{
+    {"X", 5},
+    {"Y", 5}
+});
+
+// It prints 'true'.
+Console.WriteLine(genericResult == defaultResult);
+```
