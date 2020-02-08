@@ -5,3 +5,4 @@
 ### [Functions (Threads)](./Functions-(Threads))
 ### [Messages](./Messages)
 ### [Events](./Events)
+### [Types](./Types)
