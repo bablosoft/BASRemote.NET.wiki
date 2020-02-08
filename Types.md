@@ -1,0 +1,1 @@
+## About messages/functions types
