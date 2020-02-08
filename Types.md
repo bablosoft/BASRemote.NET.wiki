@@ -12,8 +12,8 @@ Thus, you can, for example, use type comparisons with the `as` and` is` keywords
 ## Generic types
 
 Some methods in library like `RunFunction` in `IBasThread` and `BasRemoteClient` contains overloads with support for generic types. When specifying a type, the following conversions will be performed:
-* `JObject` will be converted to specified type using `JObject.ToObject<SelectedType>`
-* `JArray` will be converted to specified type using `JArray.ToObject<SelectedType>`
+* ```JObject``` will be converted to specified type using `JObject.ToObject<SelectedType>`
+* ```JArray``` will be converted to specified type using `JArray.ToObject<SelectedType>`
 
 Other types will be converter using `System.Converter.ChangeType`.
 But be careful, this does not save you from exceptions, so use these methods wisely.
