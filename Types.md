@@ -60,3 +60,30 @@ foreach (var link in genericResults) Console.WriteLine($"[generic] - {link}");
 // Print links from JArray.
 foreach (var link in defaultResults) Console.WriteLine($"[default] - {link}");
 ```
+---
+Working with objects using `Dictionary<string, dynamic>` and `JObject` types as an example.
+```csharp
+// This variable will be of type Dictionary<string, object>.
+var genericResults = await client.RunFunction<Dictionary<string, dynamic>>("TestObject", Params.Empty);
+
+// This variable will be of type JObject.
+var defaultResults = await client.RunFunction("TestObject", Params.Empty);
+
+// Print items from Dictionary.
+foreach (var item in genericResults)
+{
+    // Item value is JObject here.
+    var name = item.Value.name;
+    var id = item.Value.id;
+    Console.WriteLine($"[generic] - {item.Key} - {name}|{id}");
+}
+
+// Print items from JObject.
+foreach (var item in (JToken) defaultResults)
+{
+    var data = (JProperty) item;
+    var name = data.Value["name"];
+    var id = data.Value["id"];
+    Console.WriteLine($"[default] - {data.Name} - {name}|{id}");
+}
+```
