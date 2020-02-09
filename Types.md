@@ -19,7 +19,7 @@ Other types will be converter using `System.Converter.ChangeType`.
 But be careful, this does not save you from exceptions, so use these methods wisely.
 
 ## Examples
-
+***
 In this example you can see two calls for one function - with and without generic type.
 ```csharp
 // Run function with specified type.
@@ -39,7 +39,7 @@ var defaultResult = await client.RunFunction("Add", new Params
 // It prints 'true'.
 Console.WriteLine(genericResult == defaultResult);
 ```
-
+***
 Working with arrays using `string[]` and `JArray` types as an example.
 ```csharp
  // This variable will be of type string[].
