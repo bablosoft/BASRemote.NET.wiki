@@ -39,3 +39,24 @@ var defaultResult = await client.RunFunction("Add", new Params
 // It prints 'true'.
 Console.WriteLine(genericResult == defaultResult);
 ```
+
+Working with arrays using `string[]` and `JArray` types as an example.
+```csharp
+ // This variable will be of type string[].
+var genericResults = await client.RunFunction<string[]>("GoogleSearch", new Params
+{
+    ["Query"] = "cats"
+});
+
+// This variable will be of type JArray.
+var defaultResults = await client.RunFunction("GoogleSearch", new Params
+{
+    ["Query"] = "cats"
+});
+
+// Print links from string array.
+foreach (var link in genericResults) Console.WriteLine($"[generic] - {link}");
+
+// Print links from JArray.
+foreach (var link in defaultResults) Console.WriteLine($"[default] - {link}");
+```
