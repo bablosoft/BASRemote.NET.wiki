@@ -18,7 +18,7 @@ Some methods in library like `RunFunction` in `IBasThread` and `BasRemoteClient`
 Other types will be converter using `System.Converter.ChangeType`.
 But be careful, this does not save you from exceptions, so use these methods wisely.
 
-## Example
+## Examples
 
 In this example you can see two calls for one function - with and without generic type.
 ```csharp
