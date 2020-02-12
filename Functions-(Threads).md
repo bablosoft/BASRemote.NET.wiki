@@ -8,7 +8,7 @@ var thread = client.CreateThread();
 await thread.RunFunction("SetProxy", new Params
 {
     {"Proxy", "127.0.0.1:11185"},
-    {"IsSocks5", true}
+    {"IsSocks5", "true"}
 });
 
 // Check the ip of this proxy.
