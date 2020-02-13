@@ -9,10 +9,10 @@ await thread.RunFunction("SetProxy", new Params
 {
     {"Proxy", "127.0.0.1:11185"},
     {"IsSocks5", "true"}
-});
+}).GetTask();
 
 // Check the ip of this proxy.
-var proxyIp = await thread.RunFunction("CheckIp", Params.Empty);
+var proxyIp = await thread.RunFunction("CheckIp", Params.Empty).GetTask();
 
 // Stop the thread.
 thread.Stop();
