@@ -18,20 +18,15 @@ var proxyIp = await thread.RunFunction("CheckIp", Params.Empty).GetTask();
 thread.Stop();
 ```
 
-Obviously, starting threads manually and calling functions through client is very similar. But in the case of a manual start, you can, for example, wait for the thread to finish working on a synchronous call.
+Obviously, starting threads manually and calling functions through client is very similar. But in the case of a manual start, you can, for example, wait for the thread to finish working using `IsRunning` property.
 
 ```csharp
-// Run function in synchronous mode.
-thread.RunFunctionSync("SomeFunction", Params.Empty,
-    result =>
-    {
-        // Any actions with result.
-    },
-    exception =>
-    {
-        // Any actions with error.
-    });
+// Run function without await.
+thread.RunFunction("SomeFunction", Params.Empty);
 
 // Wait until function complete.
-while (thread.IsRunning) Thread.Sleep(TimeSpan.FromSeconds(10));
+while (thread.IsRunning) 
+{
+    await Task.Delay(TimeSpan.FromSeconds(10));
+}
 ```
