@@ -2,9 +2,9 @@
 
 If you want to run the function, and you do not need to control the lifetime of the threads, use **BasRemoteClient** instance for this. In this case, the client itself creates and terminates **BAS** threads to perform functions.
 
-There are two possible ways to start - synchronous and asynchronous. 
-In the case of the asynchronous version, the task will be launched, which will end immediately after receiving the result or error from function. This is very convenient since you can run tasks not only sequentially, but also in parallel. 
-Take a look at examples
+The `RunFunction()` method returns an object that implements the `IFunction` interface.
+Using it, you can stop the execution of a running function, get the ID of the thread in which it was run, or get the function result using methods `GetTask()` or `GetTask<TResult>()`
+Look at the examples
 
 ## Single function call
 ```csharp
