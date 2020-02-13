@@ -38,10 +38,13 @@ foreach (var link in taskResult)
     Console.WriteLine(link);
 ```
 ## Handle errors
+
+You can also wrap your function call to **try/catch** block in order to handle possible errors that may be returned by function. All function errors represents by `FunctionException` class, that contains custom error message returned by your script.
+
 ```csharp
 try
 {
-    var result = await client.RunFunction("NotExistingFunction", Params.Empty);
+    var result = await client.RunFunction("NotExistingFunction", Params.Empty).GetTask();
 }
 catch (FunctionException ex)
 {
