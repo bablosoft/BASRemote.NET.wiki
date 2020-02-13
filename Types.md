@@ -11,7 +11,7 @@ Thus, you can, for example, use type comparisons with the `as` and` is` keywords
 
 ## Generic types
 
-Some methods in library like `RunFunction` in `IBasThread` and `BasRemoteClient` contains overloads with support for generic types. When specifying a type, the following conversions will be performed:
+Some methods in library like `RunFunction` in `IBasThread` and `BasRemoteClient` contains overloads or additional methods with support for generic types. When specifying a type, the following conversions will be performed:
 * `JObject` will be converted to specified type using `JObject.ToObject<SelectedType>`
 * `JArray` will be converted to specified type using `JArray.ToObject<SelectedType>`
 
@@ -22,19 +22,21 @@ But be careful, this does not save you from exceptions, so use these methods wis
 ---
 In this example you can see two calls for one function - with and without generic type.
 ```csharp
-// Run function with specified type.
-var genericResult = await client.RunFunction<int>("Add", new Params
+// Run function and wait for result with specified type.
+// genericResult is int here.
+var genericResult = await client.RunFunction("Add", new Params
 {
     {"X", 5},
     {"Y", 5}
-});
+}).GetTask<int>();
 
-// Run function by default.
+// Run function and wait for result with default type.
+// defaultResult is dynamic here.
 var defaultResult = await client.RunFunction("Add", new Params
 {
     {"X", 5},
     {"Y", 5}
-});
+}).GetTask();
 
 // It prints 'true'.
 Console.WriteLine(genericResult == defaultResult);
@@ -43,16 +45,16 @@ Console.WriteLine(genericResult == defaultResult);
 Working with arrays using `string[]` and `JArray` types as an example.
 ```csharp
  // This variable will be of type string[].
-var genericResults = await client.RunFunction<string[]>("GoogleSearch", new Params
+var genericResults = await client.RunFunction("GoogleSearch", new Params
 {
     ["Query"] = "cats"
-});
+}).GetTask<string[]>();
 
 // This variable will be of type JArray.
 var defaultResults = await client.RunFunction("GoogleSearch", new Params
 {
     ["Query"] = "cats"
-});
+}).GetTask();
 
 // Print links from string array.
 foreach (var link in genericResults) Console.WriteLine($"[generic] - {link}");
@@ -64,10 +66,12 @@ foreach (var link in defaultResults) Console.WriteLine($"[default] - {link}");
 Working with objects using `Dictionary<string, dynamic>` and `JObject` types as an example.
 ```csharp
 // This variable will be of type Dictionary<string, object>.
-var genericResults = await client.RunFunction<Dictionary<string, dynamic>>("TestObject", Params.Empty);
+var genericResults = await client.RunFunction("TestObject", Params.Empty)
+    .GetTask<Dictionary<string, dynamic>>();
 
 // This variable will be of type JObject.
-var defaultResults = await client.RunFunction("TestObject", Params.Empty);
+var defaultResults = await client.RunFunction("TestObject", Params.Empty)
+    .GetTask();
 
 // Print items from Dictionary.
 foreach (var item in genericResults)
