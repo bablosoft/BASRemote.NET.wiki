@@ -47,7 +47,7 @@ namespace BASRemoteExample
                 };
 
                 await client.Start();
-                Console.ReadKey();
+                await Task.Delay(TimeSpan.FromSeconds(60));
             }
         }
      }
