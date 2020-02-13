@@ -8,7 +8,7 @@ Using it, you can stop the execution of a running function, get the ID of the th
 `GetTask()` returns a task object whose result type is not defined in advance, so by default it is `dynamic`.
 If you want to convert the result to a specific type, use `GetTask<TResult>()`.
 
-Task a look at the examples:
+Take a look at the examples:
 
 ## Single function call
 ```csharp
