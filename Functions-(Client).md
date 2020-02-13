@@ -28,8 +28,8 @@ using (var client = new BasRemoteClient(new Options {ScriptName = "TestRemoteCon
 ```
 ## Parallel function call
 ```csharp
-var task1 = client.RunFunction("GoogleSearch", new Params {{"Query", "cats"}});
-var task2 = client.RunFunction("GoogleSearch", new Params {{"Query", "dogs"}});
+var task1 = client.RunFunction("GoogleSearch", new Params {{"Query", "cats"}}).GetTask();
+var task2 = client.RunFunction("GoogleSearch", new Params {{"Query", "dogs"}}).GetTask();
 var result = await Task.WhenAll(task1, task2);
 
 // Type of result is dynamic[] here.
