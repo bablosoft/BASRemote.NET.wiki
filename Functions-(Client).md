@@ -39,7 +39,7 @@ foreach (var link in taskResult)
 ```
 ## Handle errors
 
-You can also wrap your function call to **try/catch** block in order to handle possible errors that may be returned by function. All function errors represents by `FunctionException` class, that contains custom error message returned by your script.
+You can also wrap your function call to **try/catch** block in order to handle possible errors that may be returned by function. All function errors represents by ```FunctionException``` class, that contains custom error message returned by your script.
 
 ```csharp
 try
@@ -54,7 +54,7 @@ catch (FunctionException ex)
 
 ## Function interruption
 
-`RunFunction` returns interface `IBasFunction` that contains `Stop()` method. By calling this method you can imeddiately stops function execution. It can be useful if you want to add timeouts to call your function or you don't want to wait for it to complete.
+```RunFunction``` returns interface `IBasFunction` that contains ```Stop()``` method. By calling this method you can imeddiately stops function execution. It can be useful if you want to add timeouts to call your function or you don't want to wait for it to complete.
 
 In the example below, a function is called that takes a very long time, but we stop it after three seconds of waiting.
 ```csharp
