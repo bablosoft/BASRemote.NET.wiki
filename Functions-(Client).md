@@ -2,11 +2,11 @@
 
 If you want to run the function, and you do not need to control the lifetime of the threads, use **BasRemoteClient** instance for this. In this case, the client itself creates and terminates **BAS** threads to perform functions.
 
-The `RunFunction()` method returns an object that implements the `IBasFunction` interface.
-Using it, you can stop the execution of a running function, get the ID of the thread in which it was run, or get the function result using methods `GetTask()` or `GetTask<TResult>()`.
+The ```RunFunction()``` method returns an object that implements the ```IBasFunction``` interface.
+Using it, you can stop the execution of a running function, get the ID of the thread in which it was run, or get the function result using methods ```GetTask()``` or ```GetTask<TResult>()```.
 
-`GetTask()` returns a task object whose result type is not defined in advance, so by default it is `dynamic`.
-If you want to convert the result to a specific type, use `GetTask<TResult>()`.
+```GetTask()``` returns a task object whose result type is not defined in advance, so by default it is ```dynamic```.
+If you want to convert the result to a specific type, use ```GetTask<TResult>()```.
 
 Take a look at the examples:
 
