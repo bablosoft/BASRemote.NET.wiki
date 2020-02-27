@@ -20,8 +20,10 @@ namespace BASRemoteExample
             using (var client = new BasRemoteClient(options))
             {
                 // Add event handler for log messages.
-                client.OnMessageReceived += (type, data) =>
+                client.OnMessageReceived += (message) =>
                 {
+                    var type = message.Type;
+                    var data = message.Data;
                     // Process only log event
                     if (type == "log")
                     {
@@ -34,8 +36,9 @@ namespace BASRemoteExample
                 };
 
                 // Add event handler for threads.
-                client.OnMessageReceived += (type, data) =>
+                client.OnMessageReceived += (message) =>
                 {
+                    var type = message.Type;
                     if (type == "thread_start")
                     {
                         Console.WriteLine("[Thread] - started");
